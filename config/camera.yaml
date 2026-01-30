@@ -1,0 +1,35 @@
+%YAML:1.0
+---
+# 相机内参 (Pinhole Camera Model)
+Camera.K: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 605.12, 0.0, 320.5, 
+           0.0, 604.9, 240.5, 
+           0.0, 0.0, 1.0 ]
+
+# 相机畸变系数 (Distortion Coefficients: k1, k2, p1, p2, k3)
+Camera.D: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -0.1, 0.01, 0.0, 0.0, 0.0 ]
+
+# 激光雷达(LiDAR) 到 相机(Camera) 的外参
+# Rotation (LiDAR -> Camera)
+Camera.Extrinsic.R: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 0.0, -1.0, 0.0,
+           0.0, 0.0, -1.0,
+           1.0, 0.0, 0.0 ]
+
+# Translation (LiDAR -> Camera) 单位: 米
+Camera.Extrinsic.T: !!opencv-matrix
+   rows: 3
+   cols: 1
+   dt: d
+   data: [ 0.05, 0.0, -0.1 ]
+
